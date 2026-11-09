@@ -33,7 +33,7 @@ class Kodi:
     input_stream_mime = 'application/dash+xml'
     input_stream_license_contenttype = 'application/octet-stream'
     widevine_system_id = 'edef8ba979d64acea3c827dcd51d21ed'
-    timeshift_resolution_limit = '1024x576'
+    timeshift_resolution_limit = '1280x720'
 
     geo_lock = False
     max_cache_age = 60 * 60 * 24
@@ -228,7 +228,7 @@ class Kodi:
                         if self.kodi_major_version >= 22:
                             list_item.setProperty('inputstream.adaptive.config', json.dumps({'resolution_limit': self.timeshift_resolution_limit}))
                         else:
-                            list_item.setProperty('inputstream.adaptive.chooser_resolution_max', '640p')
+                            list_item.setProperty('inputstream.adaptive.chooser_resolution_max', '720p')
             else:
                 self.log("No Stream for Video %s (%s)" % (teaser.label(), teaser.url()), 'error')
 

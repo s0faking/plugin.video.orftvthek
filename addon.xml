@@ -29,6 +29,7 @@
             - fix timeshift drm issues
             - fix api change 'timeshift_available_livestream'
             - fix multi-segment playback for GUI
+            - up livestream timeshift limit to 720p
         </news>
     </extension>
 </addon>
