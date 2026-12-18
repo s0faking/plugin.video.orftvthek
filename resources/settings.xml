@@ -7,6 +7,7 @@
         <setting id="useTimeshift" type="bool" label="30152" default="true" />
         <setting id="useSegments" type="bool" label="30149" default="true" />
         <setting id="showSegments" type="bool" label="30151" visible="eq(-1,true)" default="false" />
+        <setting id="preferGapless" type="bool" label="30153" visible="eq(-2,true) + eq(-1,false)" default="true" />
         <setting id="pagerLimit" type="labelenum" values="25|50|100|150" label="30105" option="int" default="50"/>
         <setting id="userAgent" default="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36" visible="false" />
     </category>
