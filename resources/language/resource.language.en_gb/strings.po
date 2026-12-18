@@ -191,3 +191,7 @@ msgstr ""
 msgctxt "#30152"
 msgid "Use timeshift"
 msgstr ""
+
+msgctxt "#30153"
+msgid "Play the whole episode as one stream if available"
+msgstr ""
