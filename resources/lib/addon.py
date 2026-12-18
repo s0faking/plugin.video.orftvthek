@@ -119,6 +119,13 @@ def get_show_from_episode(episodeid):
 @route_plugin.route('/episode/<episodeid>/segments')
 def get_segements(episodeid):
     kodi_worker.log("Playing Episode %s" % episodeid, 'route')
+    if kodi_worker.prefer_gapless and not (kodi_worker.use_segments and kodi_worker.show_segments):
+        videos = api.load_stream_data('/episode/%s' % episodeid)
+        if videos and videos[0].get_source().get('is_gapless'):
+            kodi_worker.log("Using gapless stream of Episode %s" % episodeid, 'route')
+            kodi_worker.play(videos)
+            return
+
     videos = api.load_stream_data('/episode/%s/segments?limit=500' % episodeid)
     if kodi_worker.use_segments and kodi_worker.show_segments:
         for video in videos:
