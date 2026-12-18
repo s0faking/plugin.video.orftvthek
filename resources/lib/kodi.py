@@ -127,7 +127,7 @@ class Kodi:
         play_item = ListItem(path=url, offscreen=True)
         setResolvedUrl(self.plugin.handle, True, play_item)
 
-    def play(self, videos):
+    def play(self, videos, chapters=None):
         if len(videos) < 1:
             Dialog().notification('No Stream available', 'Unable to find a stream for this content', xbmcaddon.Addon().getAddonInfo('icon'))
         self.log("Running Play Action")
@@ -165,6 +165,8 @@ class Kodi:
             self.log("Playing Single Video")
             for track in tracks:
                 play_item = self.render_video(track, playback=True)
+                if chapters and hasattr(play_item, 'setChapters'):
+                    play_item.setChapters(chapters)
                 setResolvedUrl(self.plugin.handle, True, play_item)
                 break
 

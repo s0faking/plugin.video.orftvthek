@@ -123,7 +123,12 @@ def get_segements(episodeid):
         videos = api.load_stream_data('/episode/%s' % episodeid)
         if videos and videos[0].get_source().get('is_gapless'):
             kodi_worker.log("Using gapless stream of Episode %s" % episodeid, 'route')
-            kodi_worker.play(videos)
+            chapters = []
+            start = 0
+            for segment in videos[0].get_source().get('_embedded', {}).get('segments', []):
+                chapters.append((start / 1000, segment.get('title') or ''))
+                start += segment.get('exact_duration') or (segment.get('duration_seconds') or 0) * 1000
+            kodi_worker.play(videos, chapters)
             return
 
     videos = api.load_stream_data('/episode/%s/segments?limit=500' % episodeid)
